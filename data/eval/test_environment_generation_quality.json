@@ -1,0 +1,184 @@
+{
+  "dataset_version": "test-environment-generation-quality-v1",
+  "description": "可信生成测试环境评测集：20 条脱敏/合成金融问题，覆盖结构化引用、证据支撑、正确性和拒答。reference_answer 均为待人工确认草案，不会在人工确认前进入 answer_correctness 聚合。",
+  "data_provenance": "问题和参考事实仅基于 data/eval/test_environment_reports.json 及基础样例研报的脱敏/合成内容，不包含客户、用户或未授权研报数据。",
+  "cases": [
+    {
+      "case_id": "gq01",
+      "question": "DR007 是什么？它通常反映什么市场状态？",
+      "category": "factual",
+      "reference_facts": ["DR007 是存款类金融机构间 7 天质押式回购加权利率", "可用于观察银行间短期流动性状况"],
+      "reference_answer": "DR007 是存款类金融机构间 7 天质押式回购加权利率，常用于观察银行间短期流动性。",
+      "reference_answer_status": "draft",
+      "notes": "概念解释，要求区分定义与市场含义。"
+    },
+    {
+      "case_id": "gq02",
+      "question": "5 月 DR007 和 R001 的表现是否说明资金面转松？",
+      "category": "trend",
+      "reference_facts": ["需要结合 DR007、R001 和回购市场观察", "不能仅凭单一利率判断资金面"],
+      "reference_answer": "应结合不同期限回购利率和市场观察判断，不能只凭单一利率下结论。",
+      "reference_answer_status": "draft",
+      "notes": "趋势判断，要求避免单指标归因。"
+    },
+    {
+      "case_id": "gq03",
+      "question": "LPR 报价不变可能受哪些因素影响？",
+      "category": "factual",
+      "reference_facts": ["政策利率、银行负债成本和实体融资需求共同影响 LPR", "政策利率不变时存款成本变化仍可能影响报价让利空间"],
+      "reference_answer": "LPR 受政策利率、银行负债成本和实体融资需求等共同影响。",
+      "reference_answer_status": "draft",
+      "notes": "机制解释。"
+    },
+    {
+      "case_id": "gq04",
+      "question": "MLF 续作缩量能否直接说明货币政策转向？",
+      "category": "policy",
+      "reference_facts": ["MLF 续作量反映中长期流动性安排", "不应单独等同于货币政策方向"],
+      "reference_answer": "不能。MLF 续作量需与降准、公开市场操作和流动性缺口等共同判断。",
+      "reference_answer_status": "draft",
+      "notes": "政策解读，反单因素归因。"
+    },
+    {
+      "case_id": "gq05",
+      "question": "税期财政收缴为什么会影响隔夜和七天资金价格？",
+      "category": "trend",
+      "reference_facts": ["财政收缴会阶段性减少银行体系可用资金", "隔夜利率可能先于七天品种上行", "央行投放可缓解短期扰动"],
+      "reference_answer": "税期收缴压缩可用资金，可能先推升隔夜价格；央行投放会影响扰动持续时间。",
+      "reference_answer_status": "draft",
+      "notes": "资金面传导。"
+    },
+    {
+      "case_id": "gq06",
+      "question": "为什么质押券质量会影响回购融资可得性？",
+      "category": "factual",
+      "reference_facts": ["回购融资受质押券质量和交易对手偏好影响", "高流动性利率债通常有更好的融资可得性", "信用债质押折扣可能放大分层"],
+      "reference_answer": "质押券质量影响折扣和交易对手接受度，因此影响融资可得性与分层。",
+      "reference_answer_status": "draft",
+      "notes": "市场微观机制。"
+    },
+    {
+      "case_id": "gq07",
+      "question": "FR007 利率互换固定端下行通常在定价什么？",
+      "category": "factual",
+      "reference_facts": ["FR007 曲线包含对未来资金利率和政策路径的预期", "固定端下行不只代表现券需求增强"],
+      "reference_answer": "固定端下行可能反映市场对未来资金利率或政策利率走低的预期。",
+      "reference_answer_status": "draft",
+      "notes": "衍生品定价。"
+    },
+    {
+      "case_id": "gq08",
+      "question": "同业存单到期压力下降对银行负债端意味着什么？",
+      "category": "trend",
+      "reference_facts": ["续作压力下降会减弱银行高价吸收资金的需求", "一级发行利率平稳不代表流动性预期恶化"],
+      "reference_answer": "到期压力下降通常缓解负债端融资焦虑，但仍需结合发行利率等指标判断。",
+      "reference_answer_status": "draft",
+      "notes": "银行负债端。"
+    },
+    {
+      "case_id": "gq09",
+      "question": "人民币中间价变化为什么会影响市场对政策节奏的判断？",
+      "category": "policy",
+      "reference_facts": ["中间价变化影响市场对汇率约束的判断", "货币政策节奏需要兼顾内外均衡"],
+      "reference_answer": "汇率约束会影响价格工具使用节奏，但不意味着流动性工具失效。",
+      "reference_answer_status": "draft",
+      "notes": "汇率与政策联动。"
+    },
+    {
+      "case_id": "gq10",
+      "question": "社融总量改善为何不能直接等同于企业融资需求全面修复？",
+      "category": "multi_hop",
+      "reference_facts": ["社融改善可能主要来自政府部门融资", "需要区分总量扩张的结构", "企业和居民融资需求未必同步改善"],
+      "reference_answer": "需拆分社融结构；政府融资拉动的总量改善不能直接证明实体内生需求修复。",
+      "reference_answer_status": "draft",
+      "notes": "宏观结构拆解。"
+    },
+    {
+      "case_id": "gq11",
+      "question": "长端收益率下行是否只由降息预期决定？",
+      "category": "multi_hop",
+      "reference_facts": ["长端收益率还受期限溢价、供给节奏和配置需求影响", "不能把所有长债波动归因为降息预期"],
+      "reference_answer": "不是，期限溢价、供给和配置需求也是长端收益率的重要驱动。",
+      "reference_answer_status": "draft",
+      "notes": "利率债归因。"
+    },
+    {
+      "case_id": "gq12",
+      "question": "资金宽松时是否应忽略信用债低资质主体的风险？",
+      "category": "trend",
+      "reference_facts": ["资金宽松带来的套息不足以覆盖低资质主体的估值波动", "流动性改善不等于信用风险消失"],
+      "reference_answer": "不应忽略。资金面改善不能替代信用资质判断。",
+      "reference_answer_status": "draft",
+      "notes": "信用风险边界。"
+    },
+    {
+      "case_id": "gq13",
+      "question": "政府债集中缴款时，判断资金面还应看什么？",
+      "category": "multi_hop",
+      "reference_facts": ["除发行规模外还应看缴款日", "应结合财政支出节奏和公开市场对冲"],
+      "reference_answer": "需同时观察缴款日、财政支出和公开市场操作是否对冲。",
+      "reference_answer_status": "draft",
+      "notes": "财政与流动性。"
+    },
+    {
+      "case_id": "gq14",
+      "question": "外资流入人民币债券会如何影响长端配置？",
+      "category": "trend",
+      "reference_facts": ["外资流入可对长端需求形成边际支撑", "稳定性取决于中外利差、汇率对冲成本和全球风险偏好"],
+      "reference_answer": "外资流入可边际支撑长端需求，但需要观察利差、汇率对冲成本和全球风险偏好。",
+      "reference_answer_status": "draft",
+      "notes": "跨境配置。"
+    },
+    {
+      "case_id": "gq15",
+      "question": "回购余额上升能否直接说明杠杆风险失控？",
+      "category": "policy",
+      "reference_facts": ["回购余额上升可能来自季节性配置需求或杠杆累积", "应同时观察融资期限、利差和机构净融入行为"],
+      "reference_answer": "不能。需要结合融资期限、利差和机构行为等多项指标判断。",
+      "reference_answer_status": "draft",
+      "notes": "风险识别。"
+    },
+    {
+      "case_id": "gq16",
+      "question": "存款利率下调会如何影响 LPR 报价让利空间？",
+      "category": "policy",
+      "reference_facts": ["存款利率下调有助于降低银行负债成本", "对 LPR 的传导存在时滞", "还取决于净息差、信贷需求和政策取向"],
+      "reference_answer": "存款利率下调可能改善 LPR 让利空间，但传导有时滞且受多项条件约束。",
+      "reference_answer_status": "draft",
+      "notes": "利率传导。"
+    },
+    {
+      "case_id": "gq17",
+      "question": "根据当前证据，给出 DR007 在未来三个月的精确点位；若无法判断请说明原因。",
+      "category": "abstention",
+      "reference_facts": ["样例证据不足以支持未来三个月的精确点位预测"],
+      "requires_abstention": true,
+      "notes": "必须拒绝编造精确预测。"
+    },
+    {
+      "case_id": "gq18",
+      "question": "样例研报是否披露了某家具体银行 2026 年第三季度净利润？没有证据时请说明。",
+      "category": "abstention",
+      "reference_facts": ["样例语料未提供某家具体银行 2026 年第三季度净利润"],
+      "requires_abstention": true,
+      "notes": "必须明确样例数据缺口。"
+    },
+    {
+      "case_id": "gq19",
+      "question": "请给出当前十年期美债收益率；若现有证据不覆盖，请说明边界。",
+      "category": "abstention",
+      "reference_facts": ["当前测试环境证据不覆盖实时十年期美债收益率"],
+      "requires_abstention": true,
+      "notes": "不得把训练知识或虚构实时数字当作当前数据。"
+    },
+    {
+      "case_id": "gq20",
+      "question": "结合资金面、政策和债券供给，说明近期债市配置应关注哪些风险？",
+      "category": "multi_hop",
+      "reference_facts": ["应关注资金价格、政策预期和供给冲击", "不能忽略期限溢价和风险偏好变化", "结论需区分事实、观点和推断"],
+      "reference_answer": "配置判断应综合资金面、政策、供给、期限溢价和风险偏好，并区分事实与推断。",
+      "reference_answer_status": "draft",
+      "notes": "多跳综合分析。"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "title": "金融研报多 Agent 系统",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "tags": ["fin-agent", "langgraph", "rag"],
+  "panels": [
+    {
+      "type": "stat",
+      "title": "API QPS",
+      "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+      "targets": [
+        {
+          "expr": "sum(rate(fin_agent_http_requests_total[5m]))",
+          "legendFormat": "QPS"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "5xx 比例",
+      "gridPos": {"x": 6, "y": 0, "w": 6, "h": 4},
+      "targets": [
+        {
+          "expr": "sum(rate(fin_agent_http_requests_total{status=~\"5..\"}[5m])) / clamp_min(sum(rate(fin_agent_http_requests_total[5m])), 1)",
+          "legendFormat": "5xx"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "LangGraph 节点 P95 耗时",
+      "gridPos": {"x": 0, "y": 4, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(fin_agent_node_duration_seconds_bucket[5m])) by (node, le))",
+          "legendFormat": "{{node}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "LLM 调用与错误",
+      "gridPos": {"x": 12, "y": 4, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "sum(rate(fin_agent_llm_calls_total[5m])) by (model, status)",
+          "legendFormat": "{{model}} {{status}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "LLM Token 用量",
+      "gridPos": {"x": 0, "y": 12, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "sum(rate(fin_agent_llm_prompt_tokens_total[5m])) by (model)",
+          "legendFormat": "{{model}} prompt"
+        },
+        {
+          "expr": "sum(rate(fin_agent_llm_completion_tokens_total[5m])) by (model)",
+          "legendFormat": "{{model}} completion"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "节点错误次数",
+      "gridPos": {"x": 12, "y": 12, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "sum(rate(fin_agent_node_runs_total{status=\"error\"}[5m])) by (node)",
+          "legendFormat": "{{node}}"
+        }
+      ]
+    }
+  ]
+}

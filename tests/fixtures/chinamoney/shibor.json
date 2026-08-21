@@ -1,0 +1,15 @@
+{
+  "data": {
+    "showDateCN": "2026-01-15 11:00"
+  },
+  "records": [
+    {"termCode": "O/N", "shibor": "1.1010", "shibIdUpDown": "0.10"},
+    {"termCode": "1W", "shibor": "1.2020", "shibIdUpDown": "0.20"},
+    {"termCode": "2W", "shibor": "1.3030", "shibIdUpDown": "0.30"},
+    {"termCode": "1M", "shibor": "1.4040", "shibIdUpDown": "0.40"},
+    {"termCode": "3M", "shibor": "1.5050", "shibIdUpDown": "0.50"},
+    {"termCode": "6M", "shibor": "1.6060", "shibIdUpDown": "0.60"},
+    {"termCode": "9M", "shibor": "1.7070", "shibIdUpDown": "0.70"},
+    {"termCode": "1Y", "shibor": "1.8080", "shibIdUpDown": "0.80"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "data": {
+    "lastDate": "2026-01-15 09:15"
+  },
+  "records": [
+    {
+      "vrtEName": "USD/CNY",
+      "vrtName": "合成美元/人民币",
+      "price": "7.1234",
+      "bp": "12.30"
+    }
+  ]
+}

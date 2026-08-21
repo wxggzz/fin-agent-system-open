@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+.env
+
+# 个人资料与本地协作指令不进入公开仓库
+docs/interview/
+docs/learning/
+docs/learning-phase1-2.md
+docs/interview_qa.md
+docs/*面试*.pdf
+docs/*开发-3年.pdf
+docs/data-sources/
+docs/specs/chinamoney-live-data-spec.md
+AI_Agent岗位JD汇总_2025_2026.md
+CLAUDE.md
+AGENTS.md
+.claude/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# 本地数据库文件（SQLite checkpoint / Milvus Lite，运行时生成）
+*.db
+data/milvus_lite.db
+data/checkpoints.db
+
+# 学习/演示产物（交互式 HTML 课程，本地学习用，不纳入仓库）
+course/
+course-full/
+
+# 面试准备物料（话术/题库，本地私用，不对外暴露）
+docs/interview/
+
+# 测试环境实测制品（包含运行配置与结果，交由制品库留存，不提交到源码仓库）
+artifacts/
+
+# 本地抓取、渲染与人工复核临时产物，不进入源码仓库。
+.codex_tmp/
+tmp/
+
+# 外部数据源联调快照：公开版只提交脱敏/合成样例数据。
+data/cache/chinamoney/

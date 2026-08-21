@@ -1,0 +1,6 @@
+{
+  "schema_version": "bad-case-registry-v1",
+  "dataset_version": "bad-case-candidates-v1",
+  "description": "待人工审核的 Agent 失败案例；候选不得直接进入 CI 或被当作正式质量结论。",
+  "candidates": []
+}

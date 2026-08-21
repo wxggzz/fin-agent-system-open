@@ -1,0 +1,69 @@
+[project]
+name = "fin-agent-system"
+version = "0.1.0"
+description = "金融研报多Agent分析系统 — LangGraph + MCP + 混合检索"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Agent 编排
+    "langgraph>=0.4.0",
+    "langgraph-checkpoint-sqlite>=2.0",  # 多轮对话记忆的持久化 checkpointer
+    "langgraph-checkpoint-postgres>=2.0", # 多副本共享 checkpointer
+    "langsmith>=0.1.0",                  # LangSmith 链路追踪
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.3.0",       # DeepSeek/Qwen 兼容 OpenAI 接口
+    # 数据校验 & 结构化输出
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    # Web 框架
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sse-starlette>=2.0",            # SSE 流式响应
+    # MCP
+    "mcp>=1.0.0",
+    # 工具库
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+    "rank-bm25>=0.2.2",             # Phase 2 内存版 BM25 检索
+    "playwright>=1.60.0",
+    "redis>=5.0",                   # 多副本共享限流 / 短 TTL 缓存
+    "psycopg[binary,pool]>=3.3",    # Postgres checkpointer 连接池，避免本机缺 libpq
+    "arq>=0.26",                    # 异步任务队列：把耗时整图分析挪到后台 worker
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8.0",
+]
+rag = [
+    # RAG 相关（可选，按需安装）
+    "elasticsearch>=8.0",
+    "pymilvus>=2.5,<2.6",
+    "milvus-lite>=2.4,<3",   # Milvus Lite 嵌入式（无需 Docker）
+    "setuptools<81",         # milvus-lite 依赖 pkg_resources（setuptools 81+ 已移除）
+    "FlagEmbedding>=1.2",
+    "pypdf>=4.0",            # 真实研报 PDF ingest
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".codex_tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+# 直接执行 `uv run pytest` 时也把仓库根放进导入路径，避免收集顺序影响 `src.*` 导入。
+pythonpath = ["."]
+markers = [
+    "live: 需要真实 LLM API Key 的端到端冒烟测试",
+    "integration: 需要真实 ES、Redis、Postgres 和测试环境 API 的集成测试",
+]

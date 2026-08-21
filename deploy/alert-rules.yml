@@ -1,0 +1,46 @@
+groups:
+  - name: fin-agent-api
+    rules:
+      - alert: FinAgentHighErrorRate
+        expr: |
+          sum(rate(fin_agent_http_requests_total{status=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(fin_agent_http_requests_total[5m])), 1) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "金融 Agent API 5xx 比例过高"
+          description: "过去 5 分钟 5xx 比例超过 5%，需要按 trace_id 排查失败节点。"
+
+      - alert: FinAgentAnalysisLatencyHigh
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(fin_agent_node_duration_seconds_bucket{node="analysis",status="ok"}[5m]))
+            by (le)
+          ) > 45
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "analysis 节点 P95 耗时过高"
+          description: "analysis P95 超过 45 秒，优先检查 LLM 延迟、fallback 与 token 长度。"
+
+      - alert: FinAgentPlannerErrors
+        expr: sum(rate(fin_agent_node_runs_total{node="planner",status="error"}[5m])) > 0
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "planner 节点持续失败"
+          description: "planner 是入口控制面，持续失败会导致分析链路不可用。"
+
+      - alert: FinAgentLLMFallbackOrErrors
+        expr: sum(rate(fin_agent_llm_calls_total{status="error"}[5m])) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "LLM 主链路出现错误或触发 fallback"
+          description: "检查模型服务、API Key、限流、超时和备用模型命中情况。"

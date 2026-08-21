@@ -1,0 +1,100 @@
+[
+  {
+    "query_id": "q01",
+    "query": "DR007 是什么？它和银行间流动性有什么关系？",
+    "relevant_doc_ids": ["RPT-202605-020"],
+    "category": "factual_lookup",
+    "notes": "术语解释文档直接说明 DR007 定义和市场意义。"
+  },
+  {
+    "query_id": "q02",
+    "query": "5月 DR007 最新运行区间和资金面状态如何？",
+    "relevant_doc_ids": ["RPT-202605-001", "RPT-202605-004"],
+    "category": "factual_lookup",
+    "notes": "周报和月报给出 DR007 区间、月均值和资金面描述。"
+  },
+  {
+    "query_id": "q03",
+    "query": "5月 LPR 报价为什么保持不变？",
+    "relevant_doc_ids": ["RPT-202605-012", "RPT-202605-005"],
+    "category": "factual_lookup",
+    "notes": "LPR 点评和 MLF 点评解释报价稳定的原因。"
+  },
+  {
+    "query_id": "q04",
+    "query": "近期 DR007 和 R001 是否显示资金面转松？",
+    "relevant_doc_ids": ["RPT-202605-001", "RPT-202605-004", "RPT-202605-006"],
+    "category": "trend_analysis",
+    "notes": "资金面周报、月报和回购市场观察共同描述短端资金利率走势。"
+  },
+  {
+    "query_id": "q05",
+    "query": "10年国债收益率近期下行的原因是什么？",
+    "relevant_doc_ids": ["RPT-202605-003", "RPT-202605-015"],
+    "category": "trend_analysis",
+    "notes": "债券日报和国债期货策略讨论长端收益率与资金面、预期的关系。"
+  },
+  {
+    "query_id": "q06",
+    "query": "央行公开市场操作如何影响短端资金利率？",
+    "relevant_doc_ids": ["RPT-202605-002", "RPT-202605-014", "RPT-202605-005"],
+    "category": "policy_impact",
+    "notes": "政策观察、逆回购跟踪和 MLF 点评覆盖央行操作影响。"
+  },
+  {
+    "query_id": "q07",
+    "query": "如果经济修复偏弱，降准概率会如何变化？",
+    "relevant_doc_ids": ["RPT-202605-019", "RPT-202605-009"],
+    "category": "policy_impact",
+    "notes": "政策前瞻和宏观高频跟踪讨论基本面与降准预期。"
+  },
+  {
+    "query_id": "q08",
+    "query": "DR007 和 R007 的资金分层有什么差异？",
+    "relevant_doc_ids": ["RPT-202605-017", "RPT-202605-006", "RPT-202605-020"],
+    "category": "comparison",
+    "notes": "资金分层、回购市场观察和 DR007 术语解释可支持对比。"
+  },
+  {
+    "query_id": "q09",
+    "query": "资金面宽松对短债和信用债分别有什么影响？",
+    "relevant_doc_ids": ["RPT-202605-008", "RPT-202605-013"],
+    "category": "comparison",
+    "notes": "利率策略和信用策略分别说明短债、信用债受资金面的影响。"
+  },
+  {
+    "query_id": "q10",
+    "query": "结合 PMI、10年国债和资金面，如何判断债市配置机会？",
+    "relevant_doc_ids": ["RPT-202605-009", "RPT-202605-003", "RPT-202605-008"],
+    "category": "multi_hop",
+    "notes": "宏观、长端收益率和利率策略三类信息共同支持多跳判断。"
+  },
+  {
+    "query_id": "q11",
+    "query": "最近开始缺钱了吗？",
+    "relevant_doc_ids": ["RPT-202605-021"],
+    "category": "trend_analysis",
+    "notes": "lexical-hard：query 使用缺钱、钱紧，相关文档写流动性边际收敛、融入难度抬升。"
+  },
+  {
+    "query_id": "q12",
+    "query": "市场是不是有降息预期？",
+    "relevant_doc_ids": ["RPT-202605-022"],
+    "category": "policy_impact",
+    "notes": "lexical-hard：query 使用降息预期，相关文档写政策利率调降空间重新打开。"
+  },
+  {
+    "query_id": "q13",
+    "query": "这轮债行情还能冲吗？",
+    "relevant_doc_ids": ["RPT-202605-023"],
+    "category": "trend_analysis",
+    "notes": "lexical-hard：query 使用债行情、还能冲，相关文档写收益率中枢下行、配置价值提升。"
+  },
+  {
+    "query_id": "q14",
+    "query": "海外买盘变多后，债会有托底吗？",
+    "relevant_doc_ids": ["RPT-202605-024"],
+    "category": "multi_hop",
+    "notes": "lexical-hard：query 使用海外买盘、托底，相关文档写境外机构增持人民币债券。"
+  }
+]

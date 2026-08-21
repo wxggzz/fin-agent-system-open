@@ -1,0 +1,724 @@
+{
+  "dataset_version": "test-environment-retrieval-v1",
+  "description": "测试环境检索评测集：50 条脱敏/合成场景问题。relevance 为开发期初标，3=直接回答的主证据，2=直接支撑，1=补充上下文；保留 relevant_doc_ids 兼容旧评测。",
+  "cases": [
+    {
+      "query_id": "te01",
+      "query": "DR007 是什么？它和银行间流动性有什么关系？",
+      "relevant_doc_ids": [
+        "RPT-202605-020"
+      ],
+      "category": "factual_lookup",
+      "notes": "术语解释。",
+      "relevance": {
+        "RPT-202605-020": 3
+      }
+    },
+    {
+      "query_id": "te02",
+      "query": "5月 DR007 最新运行区间和资金面状态如何？",
+      "relevant_doc_ids": [
+        "RPT-202605-001",
+        "RPT-202605-004"
+      ],
+      "category": "factual_lookup",
+      "notes": "周报与月报。",
+      "relevance": {
+        "RPT-202605-001": 3,
+        "RPT-202605-004": 2
+      }
+    },
+    {
+      "query_id": "te03",
+      "query": "LPR 报价不变通常受哪些因素影响？",
+      "relevant_doc_ids": [
+        "RPT-202605-012",
+        "RPT-202606-030"
+      ],
+      "category": "factual_lookup",
+      "notes": "LPR 机制与当期点评。",
+      "relevance": {
+        "RPT-202605-012": 3,
+        "RPT-202606-030": 2
+      }
+    },
+    {
+      "query_id": "te04",
+      "query": "MLF 续作量能否直接说明货币政策转向？",
+      "relevant_doc_ids": [
+        "RPT-202606-031"
+      ],
+      "category": "factual_lookup",
+      "notes": "MLF 工具机制。",
+      "relevance": {
+        "RPT-202606-031": 3
+      }
+    },
+    {
+      "query_id": "te05",
+      "query": "DR001 和 DR007 分别反映什么期限的资金价格？",
+      "relevant_doc_ids": [
+        "RPT-202606-038"
+      ],
+      "category": "factual_lookup",
+      "notes": "期限结构知识。",
+      "relevance": {
+        "RPT-202606-038": 3
+      }
+    },
+    {
+      "query_id": "te06",
+      "query": "为什么质押券质量会影响回购融资？",
+      "relevant_doc_ids": [
+        "RPT-202606-037"
+      ],
+      "category": "factual_lookup",
+      "notes": "回购抵押品知识。",
+      "relevance": {
+        "RPT-202606-037": 3
+      }
+    },
+    {
+      "query_id": "te07",
+      "query": "FR007 利率互换主要在定价什么预期？",
+      "relevant_doc_ids": [
+        "RPT-202606-033"
+      ],
+      "category": "factual_lookup",
+      "notes": "利率互换知识。",
+      "relevance": {
+        "RPT-202606-033": 3
+      }
+    },
+    {
+      "query_id": "te08",
+      "query": "同业存单到期压力下降对银行负债端意味着什么？",
+      "relevant_doc_ids": [
+        "RPT-202606-027"
+      ],
+      "category": "factual_lookup",
+      "notes": "同业存单供需。",
+      "relevance": {
+        "RPT-202606-027": 3
+      }
+    },
+    {
+      "query_id": "te09",
+      "query": "人民币中间价变化为什么会影响市场对政策节奏的判断？",
+      "relevant_doc_ids": [
+        "RPT-202606-035"
+      ],
+      "category": "factual_lookup",
+      "notes": "汇率约束。",
+      "relevance": {
+        "RPT-202606-035": 3
+      }
+    },
+    {
+      "query_id": "te10",
+      "query": "为什么社融改善不能直接等同于企业融资需求全面修复？",
+      "relevant_doc_ids": [
+        "RPT-202606-039"
+      ],
+      "category": "factual_lookup",
+      "notes": "社融结构。",
+      "relevance": {
+        "RPT-202606-039": 3
+      }
+    },
+    {
+      "query_id": "te11",
+      "query": "近期 DR007 和 R001 是否显示资金面转松？",
+      "relevant_doc_ids": [
+        "RPT-202605-001",
+        "RPT-202605-004",
+        "RPT-202605-006"
+      ],
+      "category": "trend_analysis",
+      "notes": "资金面周报、月报和回购市场观察。",
+      "relevance": {
+        "RPT-202605-001": 3,
+        "RPT-202605-004": 2,
+        "RPT-202605-006": 1
+      }
+    },
+    {
+      "query_id": "te12",
+      "query": "10年国债收益率近期下行的原因是什么？",
+      "relevant_doc_ids": [
+        "RPT-202605-003",
+        "RPT-202605-015",
+        "RPT-202606-043"
+      ],
+      "category": "trend_analysis",
+      "notes": "长端收益率与期限溢价。",
+      "relevance": {
+        "RPT-202605-003": 3,
+        "RPT-202605-015": 2,
+        "RPT-202606-043": 1
+      }
+    },
+    {
+      "query_id": "te13",
+      "query": "税期和月末叠加时，资金面可能有什么表现？",
+      "relevant_doc_ids": [
+        "RPT-202606-025",
+        "RPT-202606-026"
+      ],
+      "category": "trend_analysis",
+      "notes": "税期与月末扰动。",
+      "relevance": {
+        "RPT-202606-025": 3,
+        "RPT-202606-026": 2
+      }
+    },
+    {
+      "query_id": "te14",
+      "query": "政府债缴款高峰会怎样影响银行间流动性？",
+      "relevant_doc_ids": [
+        "RPT-202605-018",
+        "RPT-202606-029"
+      ],
+      "category": "trend_analysis",
+      "notes": "财政因素。",
+      "relevance": {
+        "RPT-202605-018": 3,
+        "RPT-202606-029": 2
+      }
+    },
+    {
+      "query_id": "te15",
+      "query": "曲线走成牛平通常是什么市场组合？",
+      "relevant_doc_ids": [
+        "RPT-202606-032"
+      ],
+      "category": "trend_analysis",
+      "notes": "收益率曲线。",
+      "relevance": {
+        "RPT-202606-032": 3
+      }
+    },
+    {
+      "query_id": "te16",
+      "query": "信用利差已经很低时，资金宽松还能继续利好所有信用债吗？",
+      "relevant_doc_ids": [
+        "RPT-202605-013",
+        "RPT-202606-028"
+      ],
+      "category": "trend_analysis",
+      "notes": "信用利差和资质分化。",
+      "relevance": {
+        "RPT-202605-013": 3,
+        "RPT-202606-028": 2
+      }
+    },
+    {
+      "query_id": "te17",
+      "query": "外资持续买入人民币债券，对长端收益率有什么影响？",
+      "relevant_doc_ids": [
+        "RPT-202605-024",
+        "RPT-202606-048"
+      ],
+      "category": "trend_analysis",
+      "notes": "跨境配置。",
+      "relevance": {
+        "RPT-202605-024": 3,
+        "RPT-202606-048": 2
+      }
+    },
+    {
+      "query_id": "te18",
+      "query": "最近银行间是不是开始缺钱了？",
+      "relevant_doc_ids": [
+        "RPT-202605-021"
+      ],
+      "category": "trend_analysis",
+      "notes": "lexical-hard：缺钱、钱紧对应流动性边际收敛和融入难度抬升。",
+      "relevance": {
+        "RPT-202605-021": 3
+      }
+    },
+    {
+      "query_id": "te19",
+      "query": "这轮债牛还能不能追？",
+      "relevant_doc_ids": [
+        "RPT-202605-023",
+        "RPT-202606-044"
+      ],
+      "category": "trend_analysis",
+      "notes": "lexical-hard：债牛、追涨对应收益率中枢下行与交易拥挤。",
+      "relevance": {
+        "RPT-202605-023": 3,
+        "RPT-202606-044": 2
+      }
+    },
+    {
+      "query_id": "te20",
+      "query": "热门券借不到会影响现券交易吗？",
+      "relevant_doc_ids": [
+        "RPT-202606-049"
+      ],
+      "category": "trend_analysis",
+      "notes": "lexical-hard：借不到券对应券源紧张与交易摩擦。",
+      "relevance": {
+        "RPT-202606-049": 3
+      }
+    },
+    {
+      "query_id": "te21",
+      "query": "央行公开市场操作如何影响短端资金利率？",
+      "relevant_doc_ids": [
+        "RPT-202605-002",
+        "RPT-202605-014",
+        "RPT-202606-025"
+      ],
+      "category": "policy_impact",
+      "notes": "公开市场操作。",
+      "relevance": {
+        "RPT-202605-002": 3,
+        "RPT-202605-014": 2,
+        "RPT-202606-025": 1
+      }
+    },
+    {
+      "query_id": "te22",
+      "query": "如果经济修复偏弱，降准概率会如何变化？",
+      "relevant_doc_ids": [
+        "RPT-202605-019",
+        "RPT-202605-009",
+        "RPT-202606-031"
+      ],
+      "category": "policy_impact",
+      "notes": "降准预期。",
+      "relevance": {
+        "RPT-202605-019": 3,
+        "RPT-202605-009": 2,
+        "RPT-202606-031": 1
+      }
+    },
+    {
+      "query_id": "te23",
+      "query": "市场为什么会预期政策利率下调？",
+      "relevant_doc_ids": [
+        "RPT-202605-022",
+        "RPT-202606-040"
+      ],
+      "category": "policy_impact",
+      "notes": "lexical-hard：降息预期对应政策利率调降空间。",
+      "relevance": {
+        "RPT-202605-022": 3,
+        "RPT-202606-040": 2
+      }
+    },
+    {
+      "query_id": "te24",
+      "query": "存款利率下调会怎样传导到 LPR？",
+      "relevant_doc_ids": [
+        "RPT-202605-016",
+        "RPT-202606-042",
+        "RPT-202606-030"
+      ],
+      "category": "policy_impact",
+      "notes": "负债成本传导。",
+      "relevance": {
+        "RPT-202605-016": 3,
+        "RPT-202606-042": 2,
+        "RPT-202606-030": 1
+      }
+    },
+    {
+      "query_id": "te25",
+      "query": "货币政策执行报告中总量和结构工具分别解决什么问题？",
+      "relevant_doc_ids": [
+        "RPT-202605-007",
+        "RPT-202606-047"
+      ],
+      "category": "policy_impact",
+      "notes": "政策表述。",
+      "relevance": {
+        "RPT-202605-007": 3,
+        "RPT-202606-047": 2
+      }
+    },
+    {
+      "query_id": "te26",
+      "query": "外部汇率波动会限制国内宽松吗？",
+      "relevant_doc_ids": [
+        "RPT-202606-035",
+        "RPT-202606-046"
+      ],
+      "category": "policy_impact",
+      "notes": "内外均衡。",
+      "relevance": {
+        "RPT-202606-035": 3,
+        "RPT-202606-046": 2
+      }
+    },
+    {
+      "query_id": "te27",
+      "query": "政府融资带动社融时，政策判断需要注意什么？",
+      "relevant_doc_ids": [
+        "RPT-202606-039",
+        "RPT-202606-029"
+      ],
+      "category": "policy_impact",
+      "notes": "社融结构与财政供给。",
+      "relevance": {
+        "RPT-202606-039": 3,
+        "RPT-202606-029": 2
+      }
+    },
+    {
+      "query_id": "te28",
+      "query": "只要央行投放资金，非银融资压力就一定消失吗？",
+      "relevant_doc_ids": [
+        "RPT-202605-017",
+        "RPT-202606-037"
+      ],
+      "category": "policy_impact",
+      "notes": "资金分层与抵押品。",
+      "relevance": {
+        "RPT-202605-017": 3,
+        "RPT-202606-037": 2
+      }
+    },
+    {
+      "query_id": "te29",
+      "query": "政策利率不动时，融资成本还能下降吗？",
+      "relevant_doc_ids": [
+        "RPT-202605-012",
+        "RPT-202606-030",
+        "RPT-202606-042"
+      ],
+      "category": "policy_impact",
+      "notes": "lexical-hard：不降息对应存款成本下降和报价让利。",
+      "relevance": {
+        "RPT-202605-012": 3,
+        "RPT-202606-030": 2,
+        "RPT-202606-042": 1
+      }
+    },
+    {
+      "query_id": "te30",
+      "query": "DR007 和 R007 的资金分层有什么差异？",
+      "relevant_doc_ids": [
+        "RPT-202605-017",
+        "RPT-202605-006",
+        "RPT-202605-020"
+      ],
+      "category": "comparison",
+      "notes": "资金分层。",
+      "relevance": {
+        "RPT-202605-017": 3,
+        "RPT-202605-006": 2,
+        "RPT-202605-020": 1
+      }
+    },
+    {
+      "query_id": "te31",
+      "query": "资金面宽松对短债和信用债分别有什么影响？",
+      "relevant_doc_ids": [
+        "RPT-202605-008",
+        "RPT-202605-013",
+        "RPT-202606-028"
+      ],
+      "category": "comparison",
+      "notes": "短债和信用债。",
+      "relevance": {
+        "RPT-202605-008": 3,
+        "RPT-202605-013": 2,
+        "RPT-202606-028": 1
+      }
+    },
+    {
+      "query_id": "te32",
+      "query": "DR001 与 DR007 利差扩大和资金紧张是一回事吗？",
+      "relevant_doc_ids": [
+        "RPT-202606-038",
+        "RPT-202605-017"
+      ],
+      "category": "comparison",
+      "notes": "期限结构与资金分层。",
+      "relevance": {
+        "RPT-202606-038": 3,
+        "RPT-202605-017": 2
+      }
+    },
+    {
+      "query_id": "te33",
+      "query": "政策性金融债和国债在供给冲击下的承接有什么区别？",
+      "relevant_doc_ids": [
+        "RPT-202606-034",
+        "RPT-202606-029"
+      ],
+      "category": "comparison",
+      "notes": "利率债供给。",
+      "relevance": {
+        "RPT-202606-034": 3,
+        "RPT-202606-029": 2
+      }
+    },
+    {
+      "query_id": "te34",
+      "query": "外资增持和国内配置盘买债的驱动因素有什么不同？",
+      "relevant_doc_ids": [
+        "RPT-202605-024",
+        "RPT-202606-048"
+      ],
+      "category": "comparison",
+      "notes": "跨境与境内配置。",
+      "relevance": {
+        "RPT-202605-024": 3,
+        "RPT-202606-048": 2
+      }
+    },
+    {
+      "query_id": "te35",
+      "query": "回购余额上升和机构加杠杆失控如何区分？",
+      "relevant_doc_ids": [
+        "RPT-202606-036",
+        "RPT-202606-049"
+      ],
+      "category": "comparison",
+      "notes": "杠杆与交易摩擦。",
+      "relevance": {
+        "RPT-202606-036": 3,
+        "RPT-202606-049": 2
+      }
+    },
+    {
+      "query_id": "te36",
+      "query": "PMI 单月改善和经济趋势反转有什么差别？",
+      "relevant_doc_ids": [
+        "RPT-202605-009",
+        "RPT-202606-041"
+      ],
+      "category": "comparison",
+      "notes": "宏观数据解释。",
+      "relevance": {
+        "RPT-202605-009": 3,
+        "RPT-202606-041": 2
+      }
+    },
+    {
+      "query_id": "te37",
+      "query": "高等级企业债发行恢复是否代表低等级信用风险也改善？",
+      "relevant_doc_ids": [
+        "RPT-202606-045",
+        "RPT-202606-028"
+      ],
+      "category": "comparison",
+      "notes": "信用分层。",
+      "relevance": {
+        "RPT-202606-045": 3,
+        "RPT-202606-028": 2
+      }
+    },
+    {
+      "query_id": "te38",
+      "query": "结合 PMI、10年国债和资金面，如何判断债市配置机会？",
+      "relevant_doc_ids": [
+        "RPT-202605-009",
+        "RPT-202605-003",
+        "RPT-202605-008"
+      ],
+      "category": "multi_hop",
+      "notes": "宏观、长端和资金面。",
+      "relevance": {
+        "RPT-202605-009": 3,
+        "RPT-202605-003": 2,
+        "RPT-202605-008": 1
+      }
+    },
+    {
+      "query_id": "te39",
+      "query": "政府债缴款增加但央行净投放时，短端资金会怎样变化？",
+      "relevant_doc_ids": [
+        "RPT-202606-029",
+        "RPT-202606-025",
+        "RPT-202605-018"
+      ],
+      "category": "multi_hop",
+      "notes": "财政与公开市场对冲。",
+      "relevance": {
+        "RPT-202606-029": 3,
+        "RPT-202606-025": 2,
+        "RPT-202605-018": 1
+      }
+    },
+    {
+      "query_id": "te40",
+      "query": "如何用存款成本、MLF 和实体融资需求判断 LPR 后续变化？",
+      "relevant_doc_ids": [
+        "RPT-202606-030",
+        "RPT-202606-031",
+        "RPT-202606-042"
+      ],
+      "category": "multi_hop",
+      "notes": "LPR 多因子判断。",
+      "relevance": {
+        "RPT-202606-030": 3,
+        "RPT-202606-031": 2,
+        "RPT-202606-042": 1
+      }
+    },
+    {
+      "query_id": "te41",
+      "query": "汇率波动、外资买债和长端收益率之间如何联动？",
+      "relevant_doc_ids": [
+        "RPT-202606-035",
+        "RPT-202606-048",
+        "RPT-202605-024"
+      ],
+      "category": "multi_hop",
+      "notes": "汇率与跨境配置。",
+      "relevance": {
+        "RPT-202606-035": 3,
+        "RPT-202606-048": 2,
+        "RPT-202605-024": 1
+      }
+    },
+    {
+      "query_id": "te42",
+      "query": "资金宽松但信用利差很低时，信用债策略该怎样控制风险？",
+      "relevant_doc_ids": [
+        "RPT-202605-013",
+        "RPT-202606-028",
+        "RPT-202606-045"
+      ],
+      "category": "multi_hop",
+      "notes": "资金、利差和资质。",
+      "relevance": {
+        "RPT-202605-013": 3,
+        "RPT-202606-028": 2,
+        "RPT-202606-045": 1
+      }
+    },
+    {
+      "query_id": "te43",
+      "query": "DR007平稳但非银融入变难，是否说明系统性流动性紧张？",
+      "relevant_doc_ids": [
+        "RPT-202605-017",
+        "RPT-202606-037",
+        "RPT-202606-036"
+      ],
+      "category": "multi_hop",
+      "notes": "资金分层、抵押品与杠杆。",
+      "relevance": {
+        "RPT-202605-017": 3,
+        "RPT-202606-037": 2,
+        "RPT-202606-036": 1
+      }
+    },
+    {
+      "query_id": "te44",
+      "query": "债市成交活跃、收益率下行、券源紧张时，怎样判断是趋势还是交易拥挤？",
+      "relevant_doc_ids": [
+        "RPT-202606-044",
+        "RPT-202606-049",
+        "RPT-202605-023"
+      ],
+      "category": "multi_hop",
+      "notes": "交易情绪和摩擦。",
+      "relevance": {
+        "RPT-202606-044": 3,
+        "RPT-202606-049": 2,
+        "RPT-202605-023": 1
+      }
+    },
+    {
+      "query_id": "te45",
+      "query": "如果核心价格偏弱、PMI改善不稳、社融主要靠政府融资，债市逻辑会怎样？",
+      "relevant_doc_ids": [
+        "RPT-202606-040",
+        "RPT-202606-041",
+        "RPT-202606-039"
+      ],
+      "category": "multi_hop",
+      "notes": "宏观多指标。",
+      "relevance": {
+        "RPT-202606-040": 3,
+        "RPT-202606-041": 2,
+        "RPT-202606-039": 1
+      }
+    },
+    {
+      "query_id": "te46",
+      "query": "海外买盘能给债市托底吗，还要看哪些条件？",
+      "relevant_doc_ids": [
+        "RPT-202605-024",
+        "RPT-202606-048",
+        "RPT-202606-035"
+      ],
+      "category": "multi_hop",
+      "notes": "lexical-hard：海外买盘、托底对应境外机构增持、中外利差和汇率。",
+      "relevance": {
+        "RPT-202605-024": 3,
+        "RPT-202606-048": 2,
+        "RPT-202606-035": 1
+      }
+    },
+    {
+      "query_id": "te47",
+      "query": "债券市场能否只靠一条利率数据判断方向？",
+      "relevant_doc_ids": [
+        "RPT-202606-050",
+        "RPT-202606-043",
+        "RPT-202606-044"
+      ],
+      "category": "multi_hop",
+      "notes": "风险管理与交叉验证。",
+      "relevance": {
+        "RPT-202606-050": 3,
+        "RPT-202606-043": 2,
+        "RPT-202606-044": 1
+      }
+    },
+    {
+      "query_id": "te48",
+      "query": "市场说钱多但热门券融资费率上升，策略上应看什么？",
+      "relevant_doc_ids": [
+        "RPT-202606-049",
+        "RPT-202606-036",
+        "RPT-202606-037"
+      ],
+      "category": "multi_hop",
+      "notes": "lexical-hard：钱多、融资费率对应券源、杠杆和质押券。",
+      "relevance": {
+        "RPT-202606-049": 3,
+        "RPT-202606-036": 2,
+        "RPT-202606-037": 1
+      }
+    },
+    {
+      "query_id": "te49",
+      "query": "政策不降息但债市走强，可能有哪些非政策驱动？",
+      "relevant_doc_ids": [
+        "RPT-202606-043",
+        "RPT-202606-041",
+        "RPT-202606-040"
+      ],
+      "category": "multi_hop",
+      "notes": "lexical-hard：不降息、债市走强对应期限溢价、基本面和通胀。",
+      "relevance": {
+        "RPT-202606-043": 3,
+        "RPT-202606-041": 2,
+        "RPT-202606-040": 1
+      }
+    },
+    {
+      "query_id": "te50",
+      "query": "为什么不能把单篇研报观点直接当成投资结论？",
+      "relevant_doc_ids": [
+        "RPT-202606-050",
+        "RPT-202606-044"
+      ],
+      "category": "multi_hop",
+      "notes": "证据链与观点边界。",
+      "relevance": {
+        "RPT-202606-050": 3,
+        "RPT-202606-044": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>金融 Agent · 运维控制台</title>
+  <style>
+    :root {
+      --bg:#f6f7f9; --panel:#fff; --border:#e5e7eb; --ink:#17181c; --text:#2c2f36;
+      --muted:#6b7280; --faint:#9aa0ab; --blue:#2563eb; --blue-soft:#eef4ff;
+      --green:#087443; --green-soft:#d6f1e4; --red:#b42318; --red-soft:#fef2f2;
+      --amber:#a15c05; --amber-soft:#fff4de; --mono:"SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--text); background:var(--bg); }
+    button,input,textarea { font:inherit; }
+    .top { height:54px; display:flex; align-items:center; padding:0 24px; background:var(--panel); border-bottom:1px solid var(--border); gap:14px; }
+    .brand { color:var(--ink); font-weight:700; letter-spacing:0; }
+    .brand span { color:var(--faint); font-size:12px; font-weight:400; margin-left:8px; }
+    .top a { margin-left:auto; color:var(--blue); text-decoration:none; font-size:13px; }
+    .shell { max-width:1180px; margin:0 auto; padding:28px 24px 48px; }
+    h1 { margin:0; font-size:22px; color:var(--ink); letter-spacing:0; }
+    .lead { margin:5px 0 22px; color:var(--muted); }
+    .auth { display:flex; align-items:end; gap:10px; padding:12px 14px; background:var(--panel); border:1px solid var(--border); border-radius:8px; }
+    label { display:flex; flex-direction:column; gap:4px; color:var(--muted); font-size:12px; }
+    input,textarea { border:1px solid #d5d8df; border-radius:6px; padding:8px 10px; color:var(--ink); background:#fff; outline:none; }
+    input:focus,textarea:focus { border-color:var(--blue); box-shadow:0 0 0 3px var(--blue-soft); }
+    .auth input { width:min(420px,65vw); }
+    .tabs { display:flex; gap:18px; border-bottom:1px solid var(--border); margin-top:24px; }
+    .tab { padding:10px 2px; border:0; border-bottom:2px solid transparent; background:transparent; color:var(--muted); font-weight:600; }
+    .tab.active { color:var(--blue); border-bottom-color:var(--blue); }
+    .pane { display:none; padding-top:18px; }
+    .pane.active { display:block; }
+    .grid { display:grid; grid-template-columns:350px minmax(0,1fr); gap:18px; align-items:start; }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:16px; }
+    .panel h2 { margin:0 0 12px; font-size:15px; color:var(--ink); }
+    .form { display:flex; flex-direction:column; gap:10px; }
+    .form input { width:100%; }
+    .actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .primary,.secondary,.danger { border:1px solid; border-radius:6px; padding:8px 12px; font-weight:600; }
+    .primary { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .secondary { background:#fff; color:var(--blue); border-color:#bcd1ff; }
+    .danger { background:#fff; color:var(--red); border-color:#f2b8b2; }
+    .primary:disabled,.secondary:disabled,.danger:disabled { opacity:.5; cursor:not-allowed; }
+    .hint { color:var(--faint); font-size:12px; margin:0; }
+    .empty { color:var(--faint); text-align:center; padding:42px 12px; }
+    .error { color:var(--red); background:var(--red-soft); border:1px solid #fecaca; border-radius:6px; padding:9px 10px; }
+    .status { display:inline-block; padding:2px 8px; border-radius:999px; font-family:var(--mono); font-size:11px; font-weight:700; }
+    .allowed,.approved { color:var(--green); background:var(--green-soft); }
+    .blocked,.rejected { color:var(--red); background:var(--red-soft); }
+    .review_required,.inconclusive { color:var(--amber); background:var(--amber-soft); }
+    .mono { font-family:var(--mono); font-size:12px; }
+    .kv { display:grid; grid-template-columns:116px minmax(0,1fr); gap:7px 10px; margin:12px 0; }
+    .kv dt { color:var(--muted); } .kv dd { margin:0; min-width:0; word-break:break-word; }
+    .section { border-top:1px solid var(--border); margin-top:15px; padding-top:14px; }
+    .section h3 { margin:0 0 8px; font-size:12px; color:var(--muted); letter-spacing:0; }
+    .steps { margin:0; padding:0; list-style:none; }
+    .steps li { position:relative; padding:0 0 12px 24px; font-size:13px; }
+    .steps li::before { content:""; position:absolute; left:6px; top:7px; bottom:-4px; width:1px; background:var(--border); }
+    .steps li:last-child::before { display:none; }
+    .steps li::after { content:""; position:absolute; left:2px; top:4px; width:9px; height:9px; border-radius:50%; background:var(--blue); }
+    .event-failed::after,.event-rejected::after,.event-violated::after { background:var(--red)!important; }
+    .event { color:var(--ink); font-weight:600; } .event-meta { color:var(--muted); font-size:12px; margin-top:2px; }
+    .table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    .table th,.table td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); vertical-align:top; }
+    .table th { color:var(--muted); font-weight:600; }
+    .pill { display:inline-block; color:var(--blue); background:var(--blue-soft); padding:1px 6px; border-radius:4px; font-family:var(--mono); font-size:11px; margin:1px 3px 1px 0; }
+    .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    .metric { border:1px solid var(--border); padding:9px; border-radius:6px; }
+    .metric .value { font-family:var(--mono); font-weight:700; color:var(--ink); }
+    .metric .name { color:var(--muted); font-size:11px; }
+    .review-form { display:none; gap:8px; margin-top:14px; border-top:1px solid var(--border); padding-top:14px; }
+    .review-form.show { display:flex; flex-direction:column; }
+    @media (max-width:800px) { .shell { padding:18px 14px; } .grid { grid-template-columns:1fr; } .auth { align-items:stretch; flex-direction:column; } .auth input { width:100%; } .metrics { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="brand">金融 Agent 运维控制台<span>EvalOps · Execution Console</span></div><a href="/chat">返回分析工作台</a></header>
+  <main class="shell">
+    <h1>发布与执行回放</h1>
+    <p class="lead">发布决策只读制品化；执行回放只展示脱敏计划、证据摘要与工具事件。</p>
+    <section class="auth">
+      <label>运维 API Key<input id="api-key" type="password" autocomplete="off" placeholder="与分析工作台共用 X-API-Key" /></label>
+      <div class="actions"><button class="secondary" id="save-key">保存到本地浏览器</button><span class="hint">生产环境需启用 API Key 鉴权。</span></div>
+    </section>
+    <nav class="tabs"><button class="tab active" data-tab="execution">执行回放</button><button class="tab" data-tab="release">EvalOps 发布闸门</button></nav>
+
+    <section class="pane active" id="pane-execution">
+      <div class="grid">
+        <section class="panel"><h2>查询执行</h2><div class="form"><label>Execution ID<input id="execution-id" placeholder="例如 4f9c1a2b7d3e" /></label><div class="actions"><button class="primary" id="load-execution">加载回放</button></div><p class="hint">来自一次分析完成事件；控制台不保存原始问题和完整报告。</p></div></section>
+        <section class="panel" id="execution-result"><div class="empty">输入 Execution ID 后查看计划授权、工具时间线与证据摘要。</div></section>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-release">
+      <div class="grid">
+        <section class="panel"><h2>创建发布记录</h2><div class="form"><label>Release ID<input id="release-id" placeholder="candidate-20260821" /></label><label>Baseline 报告<input id="baseline-report" placeholder="reports/baseline.json" /></label><label>Candidate 报告<input id="candidate-report" placeholder="reports/candidate.json" /></label><div class="actions"><button class="primary" id="compare-release">比较并创建</button></div><p class="hint">路径必须位于服务端 EvalOps 制品根目录；同一 Release ID 不允许覆盖。</p></div></section>
+        <section class="panel" id="release-result"><div class="empty">创建或加载发布记录后查看配对回归、阻断项和人工复核。</div></section>
+      </div>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const apiKey = $('api-key');
+    apiKey.value = localStorage.getItem('fa_apikey') || '';
+    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const request = async (url, options = {}) => {
+      const headers = { ...(options.headers || {}), 'Content-Type':'application/json' };
+      if (apiKey.value.trim()) headers['X-API-Key'] = apiKey.value.trim();
+      const response = await fetch(url, { ...options, headers });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || data.error?.message || `请求失败：${response.status}`);
+      return data;
+    };
+    const eventClass = (type) => type.includes('failed') ? 'event-failed' : type.includes('rejected') ? 'event-rejected' : type.includes('violated') ? 'event-violated' : '';
+    const statusBadge = (status) => `<span class="status ${escapeHtml(status)}">${escapeHtml(status)}</span>`;
+
+    document.querySelectorAll('.tab').forEach((tab) => tab.onclick = () => {
+      document.querySelectorAll('.tab').forEach((item) => item.classList.toggle('active', item === tab));
+      document.querySelectorAll('.pane').forEach((item) => item.classList.toggle('active', item.id === `pane-${tab.dataset.tab}`));
+    });
+    $('save-key').onclick = () => { localStorage.setItem('fa_apikey', apiKey.value.trim()); };
+
+    function renderExecution(payload) {
+      const snap = payload.snapshot || {}; const plan = snap.plan || {}; const events = payload.events || [];
+      const tasks = (plan.sub_tasks || []).map((task) => `<span class="pill">${escapeHtml(task.agent)}</span>`).join('') || '无';
+      const eventHtml = events.length ? `<ol class="steps">${events.map((event) => `<li class="${eventClass(event.event_type)}"><div class="event mono">#${event.sequence} ${escapeHtml(event.event_type)} ${escapeHtml(event.tool_name || '')}</div><div class="event-meta">${escapeHtml(event.timestamp)} ${event.metadata?.code ? `· ${escapeHtml(event.metadata.code)}` : ''}${event.metadata?.duration_ms != null ? ` · ${escapeHtml(event.metadata.duration_ms)}ms` : ''}</div></li>`).join('')}</ol>` : '<p class="hint">本次执行未调用工具，因此没有 Runtime Ledger 事件。</p>';
+      const evidence = snap.evidence || {}; const evidenceRows = (evidence.items || []).map((item) => `<tr><td class="mono">${escapeHtml(item.evidence_id)}</td><td>${escapeHtml(item.title)}</td><td>${escapeHtml(item.source)}</td><td>${escapeHtml(item.support_type)}</td></tr>`).join('') || '<tr><td colspan="4" class="hint">无检索证据</td></tr>';
+      $('execution-result').innerHTML = `<h2>执行 ${statusBadge(snap.status || 'unknown')}</h2><dl class="kv"><dt>Execution ID</dt><dd class="mono">${escapeHtml(snap.execution_id)}</dd><dt>计划意图</dt><dd>${escapeHtml(plan.intent || '')}</dd><dt>执行模式</dt><dd class="mono">${escapeHtml(plan.execution_mode || '')}</dd><dt>授权能力</dt><dd>${(plan.capabilities || []).map((item) => `<span class="pill">${escapeHtml(item)}</span>`).join('') || '无'}</dd><dt>编译任务</dt><dd>${tasks}</dd><dt>执行节点</dt><dd>${(snap.node_names || []).map((item) => `<span class="pill">${escapeHtml(item)}</span>`).join('')}</dd></dl><div class="section"><h3>工具执行账本</h3>${eventHtml}</div><div class="section"><h3>Evidence Pack · coverage=${escapeHtml(evidence.coverage || '')}</h3><table class="table"><thead><tr><th>证据</th><th>文档</th><th>来源</th><th>类型</th></tr></thead><tbody>${evidenceRows}</tbody></table></div><div class="section"><h3>运行摘要</h3><div class="metrics"><div class="metric"><div class="value">${(snap.data_categories || []).length}</div><div class="name">数据类别</div></div><div class="metric"><div class="value">${(snap.tool_errors || []).length}</div><div class="name">工具错误</div></div><div class="metric"><div class="value">${escapeHtml(snap.llm_usage?.total_tokens ?? 'N/A')}</div><div class="name">Token</div></div></div></div>`;
+    }
+    $('load-execution').onclick = async () => { const id = $('execution-id').value.trim(); if (!id) return; $('execution-result').innerHTML = '<div class="empty">正在加载执行快照…</div>'; try { renderExecution(await request(`/ops/executions/${encodeURIComponent(id)}`)); } catch (error) { $('execution-result').innerHTML = `<div class="error">${escapeHtml(error.message)}</div>`; } };
+
+    function renderRelease(view) {
+      const record = view.record || {}; const decision = record.decision || {}; const regressions = decision.regressions || []; const blockers = decision.blockers || []; const reviews = view.reviews || [];
+      const reviewVisible = record.status === 'review_required' && !reviews.length;
+      $('release-result').innerHTML = `<h2>发布 ${statusBadge(view.effective_status || record.status || 'unknown')}</h2><dl class="kv"><dt>Release ID</dt><dd class="mono">${escapeHtml(record.release_id)}</dd><dt>原始决策</dt><dd>${statusBadge(record.status || '')}</dd><dt>匹配案例</dt><dd>${escapeHtml(decision.matched_case_count ?? 0)}</dd><dt>关键回归</dt><dd>${(decision.critical_regressions || []).map(escapeHtml).join('、') || '无'}</dd></dl><div class="section"><h3>阻断项</h3>${blockers.length ? `<ul>${blockers.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : '<p class="hint">无</p>'}</div><div class="section"><h3>通过变失败</h3>${regressions.length ? `<p class="mono">${regressions.map(escapeHtml).join(', ')}</p>` : '<p class="hint">无</p>'}</div><div class="section"><h3>人工复核</h3>${reviews.length ? `<p>${reviews.map((item) => `${escapeHtml(item.reviewer_id)}：${escapeHtml(item.action)} · ${escapeHtml(item.note)}`).join('<br>')}</p>` : '<p class="hint">尚无人工复核。</p>'}</div><div class="review-form ${reviewVisible ? 'show' : ''}" id="review-form"><label>评审人<input id="reviewer-id" placeholder="reviewer@example.com" /></label><label>复核说明<textarea id="review-note" rows="2" placeholder="说明非关键回归的取舍"></textarea></label><div class="actions"><button class="primary" id="approve-release">批准</button><button class="danger" id="reject-release">拒绝</button></div></div>`;
+      if (reviewVisible) { $('approve-release').onclick = () => reviewRelease(record.release_id, 'approve'); $('reject-release').onclick = () => reviewRelease(record.release_id, 'reject'); }
+    }
+    async function reviewRelease(releaseId, action) { try { const view = await request(`/ops/eval/releases/${encodeURIComponent(releaseId)}/review`, { method:'POST', body:JSON.stringify({ action, reviewer_id:$('reviewer-id').value.trim(), note:$('review-note').value.trim() }) }); renderRelease(view); } catch (error) { $('release-result').insertAdjacentHTML('afterbegin', `<div class="error">${escapeHtml(error.message)}</div>`); } }
+    $('compare-release').onclick = async () => { const payload = { release_id:$('release-id').value.trim(), baseline_report:$('baseline-report').value.trim(), candidate_report:$('candidate-report').value.trim() }; $('release-result').innerHTML = '<div class="empty">正在比较 Candidate 与 Baseline…</div>'; try { renderRelease(await request('/ops/eval/releases/compare', { method:'POST', body:JSON.stringify(payload) })); } catch (error) { $('release-result').innerHTML = `<div class="error">${escapeHtml(error.message)}</div>`; } };
+    const preset = new URLSearchParams(location.search).get('execution_id'); if (preset) { $('execution-id').value = preset; }
+  </script>
+</body>
+</html>

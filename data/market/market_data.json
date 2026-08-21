@@ -1,0 +1,113 @@
+{
+  "interest_rates": {
+    "DR007": [
+      {"trade_date": "2026-05-01", "rate_value": 1.91},
+      {"trade_date": "2026-05-04", "rate_value": 1.88},
+      {"trade_date": "2026-05-05", "rate_value": 1.85},
+      {"trade_date": "2026-05-06", "rate_value": 1.83},
+      {"trade_date": "2026-05-07", "rate_value": 1.80},
+      {"trade_date": "2026-05-08", "rate_value": 1.78},
+      {"trade_date": "2026-05-11", "rate_value": 1.82},
+      {"trade_date": "2026-05-12", "rate_value": 1.79},
+      {"trade_date": "2026-05-13", "rate_value": 1.76},
+      {"trade_date": "2026-05-14", "rate_value": 1.74},
+      {"trade_date": "2026-05-15", "rate_value": 1.77},
+      {"trade_date": "2026-05-18", "rate_value": 1.75},
+      {"trade_date": "2026-05-19", "rate_value": 1.73},
+      {"trade_date": "2026-05-20", "rate_value": 1.72},
+      {"trade_date": "2026-05-21", "rate_value": 1.76},
+      {"trade_date": "2026-05-22", "rate_value": 1.78},
+      {"trade_date": "2026-05-25", "rate_value": 1.81},
+      {"trade_date": "2026-05-26", "rate_value": 1.84},
+      {"trade_date": "2026-05-27", "rate_value": 1.86},
+      {"trade_date": "2026-05-28", "rate_value": 1.83},
+      {"trade_date": "2026-05-29", "rate_value": 1.80}
+    ],
+    "R001": [
+      {"trade_date": "2026-05-01", "rate_value": 1.58},
+      {"trade_date": "2026-05-04", "rate_value": 1.55},
+      {"trade_date": "2026-05-05", "rate_value": 1.52},
+      {"trade_date": "2026-05-06", "rate_value": 1.50},
+      {"trade_date": "2026-05-07", "rate_value": 1.47},
+      {"trade_date": "2026-05-08", "rate_value": 1.46},
+      {"trade_date": "2026-05-11", "rate_value": 1.49},
+      {"trade_date": "2026-05-12", "rate_value": 1.48},
+      {"trade_date": "2026-05-13", "rate_value": 1.45},
+      {"trade_date": "2026-05-14", "rate_value": 1.43},
+      {"trade_date": "2026-05-15", "rate_value": 1.46},
+      {"trade_date": "2026-05-18", "rate_value": 1.44},
+      {"trade_date": "2026-05-19", "rate_value": 1.42},
+      {"trade_date": "2026-05-20", "rate_value": 1.41},
+      {"trade_date": "2026-05-21", "rate_value": 1.44},
+      {"trade_date": "2026-05-22", "rate_value": 1.47},
+      {"trade_date": "2026-05-25", "rate_value": 1.50},
+      {"trade_date": "2026-05-26", "rate_value": 1.53},
+      {"trade_date": "2026-05-27", "rate_value": 1.55},
+      {"trade_date": "2026-05-28", "rate_value": 1.52},
+      {"trade_date": "2026-05-29", "rate_value": 1.49}
+    ],
+    "R007": [
+      {"trade_date": "2026-05-01", "rate_value": 2.05},
+      {"trade_date": "2026-05-04", "rate_value": 2.01},
+      {"trade_date": "2026-05-05", "rate_value": 1.98},
+      {"trade_date": "2026-05-06", "rate_value": 1.95},
+      {"trade_date": "2026-05-07", "rate_value": 1.93},
+      {"trade_date": "2026-05-08", "rate_value": 1.90},
+      {"trade_date": "2026-05-11", "rate_value": 1.94},
+      {"trade_date": "2026-05-12", "rate_value": 1.92},
+      {"trade_date": "2026-05-13", "rate_value": 1.89},
+      {"trade_date": "2026-05-14", "rate_value": 1.88},
+      {"trade_date": "2026-05-15", "rate_value": 1.91},
+      {"trade_date": "2026-05-18", "rate_value": 1.90},
+      {"trade_date": "2026-05-19", "rate_value": 1.88},
+      {"trade_date": "2026-05-20", "rate_value": 1.87},
+      {"trade_date": "2026-05-21", "rate_value": 1.92},
+      {"trade_date": "2026-05-22", "rate_value": 1.96},
+      {"trade_date": "2026-05-25", "rate_value": 2.00},
+      {"trade_date": "2026-05-26", "rate_value": 2.04},
+      {"trade_date": "2026-05-27", "rate_value": 2.08},
+      {"trade_date": "2026-05-28", "rate_value": 2.03},
+      {"trade_date": "2026-05-29", "rate_value": 1.99}
+    ],
+    "SHIBOR_ON": [
+      {"trade_date": "2026-05-01", "rate_value": 1.57},
+      {"trade_date": "2026-05-08", "rate_value": 1.45},
+      {"trade_date": "2026-05-15", "rate_value": 1.44},
+      {"trade_date": "2026-05-22", "rate_value": 1.46},
+      {"trade_date": "2026-05-29", "rate_value": 1.48}
+    ]
+  },
+  "bond_yields": {
+    "CGB_10Y": [
+      {"trade_date": "2026-05-01", "yield_value": 2.66, "spread_vs_cdb": -0.18},
+      {"trade_date": "2026-05-08", "yield_value": 2.63, "spread_vs_cdb": -0.17},
+      {"trade_date": "2026-05-15", "yield_value": 2.61, "spread_vs_cdb": -0.16},
+      {"trade_date": "2026-05-22", "yield_value": 2.60, "spread_vs_cdb": -0.16},
+      {"trade_date": "2026-05-29", "yield_value": 2.58, "spread_vs_cdb": -0.15}
+    ],
+    "CGB_5Y": [
+      {"trade_date": "2026-05-01", "yield_value": 2.30, "spread_vs_cdb": -0.14},
+      {"trade_date": "2026-05-08", "yield_value": 2.28, "spread_vs_cdb": -0.14},
+      {"trade_date": "2026-05-15", "yield_value": 2.26, "spread_vs_cdb": -0.13},
+      {"trade_date": "2026-05-22", "yield_value": 2.24, "spread_vs_cdb": -0.13},
+      {"trade_date": "2026-05-29", "yield_value": 2.23, "spread_vs_cdb": -0.12}
+    ]
+  },
+  "macro_indicators": {
+    "PMI": [
+      {"period": "2026-05", "value": 49.8, "yoy_change": null, "mom_change": -0.3},
+      {"period": "2026-04", "value": 50.1, "yoy_change": null, "mom_change": 0.2},
+      {"period": "2026-03", "value": 49.9, "yoy_change": null, "mom_change": -0.1}
+    ],
+    "CPI": [
+      {"period": "2026-05", "value": 0.6, "yoy_change": 0.6, "mom_change": 0.1},
+      {"period": "2026-04", "value": 0.5, "yoy_change": 0.5, "mom_change": -0.1},
+      {"period": "2026-03", "value": 0.7, "yoy_change": 0.7, "mom_change": 0.0}
+    ],
+    "M2": [
+      {"period": "2026-05", "value": 8.1, "yoy_change": 8.1, "mom_change": 0.2},
+      {"period": "2026-04", "value": 7.9, "yoy_change": 7.9, "mom_change": -0.1},
+      {"period": "2026-03", "value": 8.0, "yoy_change": 8.0, "mom_change": 0.1}
+    ]
+  }
+}

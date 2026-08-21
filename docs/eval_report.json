@@ -1,0 +1,278 @@
+{
+  "k": 5,
+  "num_cases": 14,
+  "mean_recall_at_k": 0.6904761904761905,
+  "mean_precision_at_k": 0.31428571428571433,
+  "mrr": 0.6785714285714286,
+  "per_category": {
+    "comparison": {
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.5,
+      "mrr": 1.0
+    },
+    "factual_lookup": {
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 0.8333333333333334
+    },
+    "multi_hop": {
+      "recall_at_k": 0.3333333333333333,
+      "precision_at_k": 0.2,
+      "mrr": 0.5
+    },
+    "policy_impact": {
+      "recall_at_k": 0.6666666666666666,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 0.6666666666666666
+    },
+    "trend_analysis": {
+      "recall_at_k": 0.5,
+      "precision_at_k": 0.25,
+      "mrr": 0.5
+    }
+  },
+  "cases": [
+    {
+      "query_id": "q01",
+      "category": "factual_lookup",
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank": 0.5,
+      "retrieved_doc_ids": [
+        "RPT-202605-001",
+        "RPT-202605-020",
+        "RPT-202605-006",
+        "RPT-202605-019",
+        "RPT-202605-018"
+      ],
+      "hit_doc_ids": [
+        "RPT-202605-020"
+      ]
+    },
+    {
+      "query_id": "q02",
+      "category": "factual_lookup",
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "reciprocal_rank": 1.0,
+      "retrieved_doc_ids": [
+        "RPT-202605-001",
+        "RPT-202605-004",
+        "RPT-202605-015",
+        "RPT-202605-017",
+        "RPT-202605-011"
+      ],
+      "hit_doc_ids": [
+        "RPT-202605-001",
+        "RPT-202605-004"
+      ]
+    },
+    {
+      "query_id": "q03",
+      "category": "factual_lookup",
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "reciprocal_rank": 1.0,
+      "retrieved_doc_ids": [
+        "RPT-202605-012",
+        "RPT-202605-016",
+        "RPT-202605-005",
+        "RPT-202605-004",
+        "RPT-202605-022"
+      ],
+      "hit_doc_ids": [
+        "RPT-202605-012",
+        "RPT-202605-005"
+      ]
+    },
+    {
+      "query_id": "q04",
+      "category": "trend_analysis",
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.6,
+      "reciprocal_rank": 1.0,
+      "retrieved_doc_ids": [
+        "RPT-202605-001",
+        "RPT-202605-006",
+        "RPT-202605-004",
+        "RPT-202605-011",
+        "RPT-202605-008"
+      ],
+      "hit_doc_ids": [
+        "RPT-202605-001",
+        "RPT-202605-006",
+        "RPT-202605-004"
+      ]
+    },
+    {
+      "query_id": "q05",
+      "category": "trend_analysis",
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "reciprocal_rank": 1.0,
+      "retrieved_doc_ids": [
+        "RPT-202605-003",
+        "RPT-202605-015",
+        "RPT-202605-023",
+        "RPT-202605-024",
+        "RPT-202605-008"
+      ],
+      "hit_doc_ids": [
+        "RPT-202605-003",
+        "RPT-202605-015"
+      ]
+    },
+    {
+      "query_id": "q06",
+      "category": "policy_impact",
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.6,
+      "reciprocal_rank": 1.0,
+      "retrieved_doc_ids": [
+        "RPT-202605-002",
+        "RPT-202605-005",
+        "RPT-202605-014",
+        "RPT-202605-001",
+        "RPT-202605-018"
+      ],
+      "hit_doc_ids": [
+        "RPT-202605-002",
+        "RPT-202605-005",
+        "RPT-202605-014"
+      ]
+    },
+    {
+      "query_id": "q07",
+      "category": "policy_impact",
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "reciprocal_rank": 1.0,
+      "retrieved_doc_ids": [
+        "RPT-202605-019",
+        "RPT-202605-012",
+        "RPT-202605-009",
+        "RPT-202605-003",
+        "RPT-202605-023"
+      ],
+      "hit_doc_ids": [
+        "RPT-202605-019",
+        "RPT-202605-009"
+      ]
+    },
+    {
+      "query_id": "q08",
+      "category": "comparison",
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.6,
+      "reciprocal_rank": 1.0,
+      "retrieved_doc_ids": [
+        "RPT-202605-017",
+        "RPT-202605-006",
+        "RPT-202605-004",
+        "RPT-202605-020",
+        "RPT-202605-011"
+      ],
+      "hit_doc_ids": [
+        "RPT-202605-017",
+        "RPT-202605-006",
+        "RPT-202605-020"
+      ]
+    },
+    {
+      "query_id": "q09",
+      "category": "comparison",
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "reciprocal_rank": 1.0,
+      "retrieved_doc_ids": [
+        "RPT-202605-008",
+        "RPT-202605-013",
+        "RPT-202605-015",
+        "RPT-202605-018",
+        "RPT-202605-024"
+      ],
+      "hit_doc_ids": [
+        "RPT-202605-008",
+        "RPT-202605-013"
+      ]
+    },
+    {
+      "query_id": "q10",
+      "category": "multi_hop",
+      "recall_at_k": 0.6666666666666666,
+      "precision_at_k": 0.4,
+      "reciprocal_rank": 1.0,
+      "retrieved_doc_ids": [
+        "RPT-202605-003",
+        "RPT-202605-015",
+        "RPT-202605-009",
+        "RPT-202605-024",
+        "RPT-202605-019"
+      ],
+      "hit_doc_ids": [
+        "RPT-202605-003",
+        "RPT-202605-009"
+      ]
+    },
+    {
+      "query_id": "q11",
+      "category": "trend_analysis",
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_doc_ids": [
+        "RPT-202605-004",
+        "RPT-202605-001",
+        "RPT-202605-003",
+        "RPT-202605-002",
+        "RPT-202605-006"
+      ],
+      "hit_doc_ids": []
+    },
+    {
+      "query_id": "q12",
+      "category": "policy_impact",
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_doc_ids": [
+        "RPT-202605-008",
+        "RPT-202605-005",
+        "RPT-202605-007",
+        "RPT-202605-021",
+        "RPT-202605-012"
+      ],
+      "hit_doc_ids": []
+    },
+    {
+      "query_id": "q13",
+      "category": "trend_analysis",
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_doc_ids": [
+        "RPT-202605-004",
+        "RPT-202605-001",
+        "RPT-202605-003",
+        "RPT-202605-002",
+        "RPT-202605-006"
+      ],
+      "hit_doc_ids": []
+    },
+    {
+      "query_id": "q14",
+      "category": "multi_hop",
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_doc_ids": [
+        "RPT-202605-004",
+        "RPT-202605-001",
+        "RPT-202605-003",
+        "RPT-202605-002",
+        "RPT-202605-006"
+      ],
+      "hit_doc_ids": []
+    }
+  ]
+}

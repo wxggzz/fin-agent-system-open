@@ -1,0 +1,19 @@
+{
+  "data": {
+    "showDateCN": "2026-01-15 17:00"
+  },
+  "records": [
+    {
+      "productCode": "DR001",
+      "latestRate": "1.1100",
+      "weightedRate": "1.1050",
+      "avgPrd": "1"
+    },
+    {
+      "productCode": "DR007",
+      "latestRate": "1.2200",
+      "weightedRate": "1.2150",
+      "avgPrd": "7"
+    }
+  ]
+}

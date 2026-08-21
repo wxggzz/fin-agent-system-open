@@ -1,0 +1,8 @@
+title = "fin-agent-system-open 密钥扫描规则"
+
+[allowlist]
+description = "仅允许安全测试中用于验证脱敏规则的伪凭据文本"
+paths = [
+  '''^tests/''',
+  '''^src/eval/security_eval\.py$''',
+]

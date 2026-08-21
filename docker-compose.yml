@@ -1,0 +1,141 @@
+# 金融研报多Agent分析系统 — 本地一键部署
+# 用法：docker compose up --build  然后浏览器打开 http://127.0.0.1:8000/
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    # 从 .env 读取 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL 等密钥配置
+    env_file:
+      - .env
+    # 下列固定项覆盖 .env，保证容器内监听与持久化路径正确
+    environment:
+      API_HOST: "0.0.0.0"
+      API_PORT: "8000"
+      CHECKPOINT_DB: /data/checkpoints.db
+      CHECKPOINT_POSTGRES_URL: ${CHECKPOINT_POSTGRES_URL:-}
+      REDIS_URL: ${REDIS_URL:-}
+      LOG_FORMAT: json
+      RETRIEVER_BACKEND: ${RETRIEVER_BACKEND:-es}
+      ES_URL: http://elasticsearch:9200
+      ES_INDEX: ${ES_INDEX:-fin-reports}
+      ES_MODE: ${ES_MODE:-bm25}
+      REQUIRE_WORKER_HEARTBEAT: ${REQUIRE_WORKER_HEARTBEAT:-false}
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    # 对话记忆持久化到命名卷，容器重建也不丢历史
+    volumes:
+      - fin-checkpoints:/data
+    restart: unless-stopped
+
+  # 默认：真实 Elasticsearch 检索后端。首次启动后需建索引：uv run python -m src.services.es_retriever
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.3
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - fin-es:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9200 >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  # 可选：生产化状态层（docker compose --profile prod up --build）
+  # 启用后建议在 .env 设置：
+  # CHECKPOINT_POSTGRES_URL=postgresql://fin_agent:fin_agent@postgres:5432/fin_agent
+  # REDIS_URL=redis://redis:6379/0
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["prod"]
+    environment:
+      POSTGRES_DB: fin_agent
+      POSTGRES_USER: fin_agent
+      POSTGRES_PASSWORD: fin_agent
+    ports:
+      - "5432:5432"
+    volumes:
+      - fin-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fin_agent -d fin_agent"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["prod"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - fin-redis:/data
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # 异步任务 worker（docker compose --profile prod up --build）：消费 /jobs 提交的分析任务。
+  # 与 api 同镜像，仅换启动命令为 arq；需 REDIS_URL 指向上面的 redis 服务。
+  worker:
+    build: .
+    profiles: ["prod"]
+    env_file:
+      - .env
+    environment:
+      CHECKPOINT_DB: /data/checkpoints.db
+      CHECKPOINT_POSTGRES_URL: ${CHECKPOINT_POSTGRES_URL:-}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      LOG_FORMAT: json
+      RETRIEVER_BACKEND: ${RETRIEVER_BACKEND:-es}
+      ES_URL: http://elasticsearch:9200
+      ES_INDEX: ${ES_INDEX:-fin-reports}
+      ES_MODE: ${ES_MODE:-bm25}
+      WORKER_HEARTBEAT_SECONDS: ${WORKER_HEARTBEAT_SECONDS:-10}
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    volumes:
+      - fin-checkpoints:/data
+    command: ["arq", "src.api.jobs.WorkerSettings"]
+    restart: unless-stopped
+
+  # 可选：本地可观测栈（docker compose --profile obs up --build）
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["obs"]
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/alert-rules.yml:/etc/prometheus/alert-rules.yml:ro
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    profiles: ["obs"]
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - fin-grafana:/var/lib/grafana
+
+volumes:
+  fin-checkpoints:
+  fin-es:
+  fin-postgres:
+  fin-redis:
+  fin-grafana:
