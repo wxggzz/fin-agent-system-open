@@ -41,7 +41,7 @@ rag = [
     # RAG 相关（可选，按需安装）
     "elasticsearch>=8.0",
     "pymilvus>=2.5,<2.6",
-    "milvus-lite>=2.4,<3",   # Milvus Lite 嵌入式（无需 Docker）
+    "milvus-lite>=2.4,<4",   # Milvus Lite 嵌入式（无需 Docker）
     "setuptools<81",         # milvus-lite 依赖 pkg_resources（setuptools 81+ 已移除）
     "FlagEmbedding>=1.2",
     "pypdf>=4.0",            # 真实研报 PDF ingest
